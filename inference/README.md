@@ -18,6 +18,7 @@ LLM 추론의 성능 지표와 하드웨어부터 커널 최적화, 모델 구�
 
 <!-- blog:start (generated from post frontmatter by `npm run blog:index` in .site; do not edit by hand) -->
 
+- [같은 노드에 NVLink가 있는데 KV 캐시는 왜 TCP를 탔을까?](../blog/2026-12-18-kv-cache-cuda-ipc-fallback.ko.md)
 - [GPU는 바쁜데 내 응답은 왜 멈췄을까? — 긴 LLM 추론과 KV 캐시 선점](../blog/2026-11-26-llm-kv-cache-thrashing.ko.md)
 
 <!-- blog:end -->

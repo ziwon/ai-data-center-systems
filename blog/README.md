@@ -8,6 +8,12 @@ AI 데이터센터 시스템을 다루는 기술 블로그입니다. 분야별 �
 
 <!-- blog:start (generated from post frontmatter by `npm run blog:index` in .site; do not edit by hand) -->
 
+### [같은 노드에 NVLink가 있는데 KV 캐시는 왜 TCP를 탔을까?](2026-12-18-kv-cache-cuda-ipc-fallback.ko.md)
+
+2026-12-18 · Inference, GPU
+
+같은 노드의 H100 두 장이 NVLink로 연결돼 있는데도 KV 캐시가 TCP를 탄 이유를 Dynamo 실험과 UCX 소스 코드에서 찾는다.
+
 ### [GPU는 바쁜데 내 응답은 왜 멈췄을까? — 긴 LLM 추론과 KV 캐시 선점](2026-11-26-llm-kv-cache-thrashing.ko.md)
 
 2026-11-26 · Inference, GPU
