@@ -71,14 +71,14 @@ function alternateLinks(group, prefix) {
   );
 }
 
-// Blog-style index: title, date and topics, then the summary.
+// Keep entries separated in the GitHub README as well as on the site.
 function indexList(entries) {
   return entries
     .map((group) => {
       const meta = [group.date, topicLabels(group.topics).join(', '), ...alternateLinks(group, '')];
       return [`### [${group.title}](${group.file})`, '', meta.join(' · '), '', group.description].join('\n');
     })
-    .join('\n\n');
+    .join('\n\n---\n\n');
 }
 
 // Topic README: compact list linking into ../blog/.

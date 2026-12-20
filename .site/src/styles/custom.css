@@ -265,9 +265,8 @@ h1#_top {
   letter-spacing: var(--restack-letter-spacing-tight);
 }
 
-/* Blog (and similar) headings wrap a title link. Keep that link as a heading
-   at rest; lime plus an underline is the hover/focus cue. Starlight's
-   a.sl-anchor-link has a class and is left alone. */
+/* Linked headings inherit the heading colour. Starlight's section anchors
+   have their own class and keep their own styles. */
 .sl-markdown-content :is(h2, h3, h4, h5, h6) > a:not([class]) {
   color: inherit;
   text-decoration: none;
@@ -521,6 +520,46 @@ h1#_top {
   color: var(--restack-color-text-strong);
   font-size: var(--restack-font-size-subheading);
   font-weight: var(--restack-font-weight-semibold);
+}
+
+/* ── Blog ────────────────────────────────────────────────────────── */
+
+/* Each entry is a Markdown heading, a metadata line and a summary. */
+.adcs-blog-index {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.adcs-blog-index hr {
+  margin-block: var(--restack-space-6);
+  border: 0;
+  border-block-start: 1px solid var(--restack-color-border);
+}
+
+.adcs-blog-index .sl-heading-wrapper {
+  margin-block: 0;
+  text-wrap: balance;
+}
+
+.adcs-blog-index h3 {
+  line-height: 1.45;
+}
+
+.adcs-blog-index h3 > a:not([class]) {
+  text-decoration: underline 1px color-mix(in srgb, var(--restack-color-primary-strong) 55%, transparent);
+  text-underline-offset: 0.26em;
+}
+
+.adcs-blog-index p {
+  margin-block-start: var(--restack-space-2);
+  color: var(--restack-color-text-secondary);
+  text-wrap: pretty;
+}
+
+.adcs-blog-index .sl-heading-wrapper + p {
+  color: var(--restack-color-text-muted);
+  font-family: var(--restack-font-family-mono);
+  font-size: var(--restack-font-size-small);
 }
 
 /* Date and topics line generated under each article title. */
