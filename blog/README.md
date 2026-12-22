@@ -10,6 +10,14 @@ AI 데이터센터 시스템을 다루는 기술 블로그입니다. 분야별 �
 
 <!-- blog:start (generated from post frontmatter by `npm run blog:index` in .site; do not edit by hand) -->
 
+### [스파인을 끊을 때는 무사했는데, 되살리자 응답 13개가 사라졌다](2026-12-22-evpn-spine-recovery.ko.md)
+
+2026-12-22 · Network
+
+EVPN-VXLAN 실험에서 복구 중에 빠진 ping 응답 13개를 추적하고, 그중 하나의 행방을 스파인이 보낸 ICMP 오류에서 확인한다.
+
+---
+
 ### [같은 노드에 NVLink가 있는데 KV 캐시는 왜 TCP를 탔을까?](2026-12-18-kv-cache-cuda-ipc-fallback.ko.md)
 
 2026-12-18 · Inference, GPU

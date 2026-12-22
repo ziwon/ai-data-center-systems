@@ -28,6 +28,7 @@ AI 데이터센터 네트워크의 설계와 운영을 다룬 글입니다. [블
 
 <!-- blog:start (generated from post frontmatter by `npm run blog:index` in .site; do not edit by hand) -->
 
+- [스파인을 끊을 때는 무사했는데, 되살리자 응답 13개가 사라졌다](../blog/2026-12-22-evpn-spine-recovery.ko.md)
 - [Cloud Data Center Network의 지금과 앞으로](../blog/2026-06-28-cloud-data-center-network-now-and-next.ko.md)
 
 <!-- blog:end -->

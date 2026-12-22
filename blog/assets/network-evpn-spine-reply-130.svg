@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="626" viewBox="0 0 600 626" role="img" aria-labelledby="title desc">
+  <title id="title">스파인 복구 중 응답 130이 지나간 길</title>
+  <desc id="desc">Lab 07 실행 itbe7fb82242의 spine-down 복구 구간에서 시퀀스 130을 leaf 인터페이스 캡처로 따라간다. 호스트 A는 192.168.10.11, 호스트 B는 192.168.20.12, leaf1 VTEP은 10.254.0.11, leaf2 VTEP은 10.254.0.12다. 요청 130은 leaf1 eth3 프레임 251, leaf1 eth1 프레임 65, leaf2 eth1 프레임 53, leaf2 eth3 프레임 239에 잡히고 B에 닿는다. 응답 130은 leaf2 eth3 프레임 240을 지나 leaf2 eth1 프레임 54로 spine1을 향해 나간다. 같은 leaf2 eth1 캡처에서 11 µs 뒤 프레임 55로, spine1의 leaf2 쪽 주소 10.0.0.4가 leaf2 VTEP 10.254.0.12에 ICMP 유형 3 코드 0, 네트워크 도달 불가를 보낸다. 이 226바이트 IPv4 오류는 응답을 실어 leaf1 VTEP 10.254.0.11로 가던 198바이트 VXLAN 데이터그램(VNI 50001)을 통째로 인용하고, 그 안에는 192.168.20.12에서 192.168.10.11로 가는 148바이트 Echo Reply 130이 있다. leaf1 eth1 캡처에는 응답 130이 없다. 이 그림은 시퀀스 130 하나만 보여 준다.</desc>
+  <style>
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29;
+      --ink-strong: #f3f4f8; --ink: #e6e8ef; --ink-muted: #9fa6b8;
+      --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8;
+        --ink-strong: #0c0d12; --ink: #15171f; --ink-muted: #5a6175;
+        --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text {
+      font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif;
+      font-size: 16px; fill: var(--ink-muted);
+    }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .panel { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+    .raised { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .life { stroke: var(--line); stroke-width: 1; }
+    .label { font-size: 19px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+    .lane { font-size: 18px; font-weight: 600; fill: var(--ink); }
+    .level { font-size: 18px; font-weight: 600; fill: var(--ink); }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .frame { font-size: 18px; font-weight: 600; text-anchor: end; }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    .request { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .reply { fill: none; stroke: var(--accent); stroke-width: 1.5; marker-end: url(#arrow-accent); }
+    .error { fill: none; stroke: var(--danger); stroke-width: 1.5; marker-end: url(#arrow-danger); }
+    .tap { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+    .accent { fill: var(--accent); }
+    .danger { fill: var(--danger); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-danger { fill: var(--danger); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-danger" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="600" height="626"/>
+
+  <line class="life" x1="60" y1="64" x2="60" y2="232"/>
+  <line class="life" x1="180" y1="64" x2="180" y2="318"/>
+  <line class="life" x1="300" y1="64" x2="300" y2="318"/>
+  <line class="life" x1="420" y1="64" x2="420" y2="318"/>
+  <line class="life" x1="540" y1="64" x2="540" y2="232"/>
+
+  <rect class="node" x="8" y="16" width="104" height="48" rx="5"/>
+  <text class="label" x="60" y="47">호스트 A</text>
+  <rect class="node" x="128" y="16" width="104" height="48" rx="5"/>
+  <text class="label" x="180" y="47">leaf1</text>
+  <rect class="node" x="248" y="16" width="104" height="48" rx="5"/>
+  <text class="label" x="300" y="47">spine1</text>
+  <rect class="node" x="368" y="16" width="104" height="48" rx="5"/>
+  <text class="label" x="420" y="47">leaf2</text>
+  <rect class="node" x="488" y="16" width="104" height="48" rx="5"/>
+  <text class="label" x="540" y="47">호스트 B</text>
+
+  <text class="lane" x="72" y="100">요청 130</text>
+  <path class="request" d="M60 114 H538"/>
+  <circle class="tap" cx="170" cy="114" r="4"/>
+  <circle class="tap" cx="190" cy="114" r="4"/>
+  <circle class="tap" cx="410" cy="114" r="4"/>
+  <circle class="tap" cx="430" cy="114" r="4"/>
+  <text class="end" x="528" y="142">B 도착</text>
+
+  <text class="lane end" x="528" y="190">응답 130</text>
+  <path class="reply" d="M540 204 H302"/>
+  <circle class="tap" cx="430" cy="204" r="4"/>
+  <circle class="tap" cx="410" cy="204" r="4"/>
+  <text class="frame mono accent" x="400" y="194">#54</text>
+  <text class="mid" x="240" y="209">leaf1에 없음</text>
+
+  <path class="error" d="M300 284 H418"/>
+  <circle class="tap" cx="410" cy="284" r="4"/>
+  <text class="frame mono danger" x="400" y="274">#55</text>
+  <text class="lane" x="436" y="280">ICMP 도달 불가</text>
+  <text x="436" y="304">#54 뒤 11 µs</text>
+  <circle class="tap" cx="20" cy="280" r="4"/>
+  <text x="32" y="286">캡처 지점</text>
+
+  <rect class="panel" x="8" y="340" width="584" height="270" rx="7"/>
+  <text class="lane" x="24" y="370">leaf2 eth1 프레임 55</text>
+  <text class="level danger" x="24" y="402">ICMP 유형 3 코드 0 · 네트워크 도달 불가</text>
+  <text class="mono" x="24" y="426">10.0.0.4 → 10.254.0.12 · 226 B</text>
+  <rect class="raised" x="24" y="442" width="552" height="152" rx="5"/>
+  <text class="level" x="40" y="470">인용한 VXLAN 데이터그램 · VNI 50001</text>
+  <text class="mono" x="40" y="494">10.254.0.12 → 10.254.0.11 · 198 B</text>
+  <rect class="panel" x="40" y="510" width="520" height="68" rx="3"/>
+  <text class="level accent" x="56" y="538">Echo Reply 130</text>
+  <text class="mono" x="56" y="562">192.168.20.12 → 192.168.10.11 · 148 B</text>
+</svg>
