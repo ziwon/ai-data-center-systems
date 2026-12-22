@@ -10,6 +10,14 @@ AI 데이터센터 시스템을 다루는 기술 블로그입니다. 분야별 �
 
 <!-- blog:start (generated from post frontmatter by `npm run blog:index` in .site; do not edit by hand) -->
 
+### [EVE-NG로 본 EVPN, 호스트 한 대와 리프 한 대](2026-12-22-evpn-eve-ng.ko.md)
+
+2026-12-22 · Network
+
+EVE-NG에서 가상 PC를 붙일 때와 새 리프가 가입할 때의 경로표와 ARP 캡처를 비교해 EVPN Type 2와 Type 3의 차이를 확인한다.
+
+---
+
 ### [스파인을 끊을 때는 무사했는데, 되살리자 응답 13개가 사라졌다](2026-12-22-evpn-spine-recovery.ko.md)
 
 2026-12-22 · Network

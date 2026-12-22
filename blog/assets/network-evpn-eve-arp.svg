@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="334" viewBox="0 0 648 334" role="img" aria-labelledby="title desc" lang="ko">
+  <title id="title">leaf3의 eth2에서 캡처한 첫 번째 ARP 요청</title>
+  <desc id="desc">VNI 10010의 VXLAN 패킷은 leaf1의 10.254.0.11에서 leaf3의 10.254.0.14로 간다. UDP 목적지 포트는 4789다. 안쪽 이더넷 목적지는 ff:ff:ff:ff:ff:ff이다. 호스트 A인 192.168.10.11이 호스트 B의 IP 192.168.10.12에 해당하는 MAC을 묻는다.</desc>
+  <style>
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29;
+      --ink: #e6e8ef; --ink-strong: #f3f4f8; --ink-muted: #9fa6b8;
+      --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8;
+        --ink: #15171f; --ink-strong: #0c0d12; --ink-muted: #5a6175;
+        --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; fill: var(--ink); font-size: 17px; font-weight: 500; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .bg { fill: var(--bg); }
+    .outside { fill: var(--panel); stroke: var(--edge); }
+    .inside { fill: var(--panel-raised); stroke: var(--line); }
+    .key { fill: var(--accent-ground); stroke: var(--accent); }
+    .head { font-weight: 600; }
+    .right { text-anchor: end; font-size: 16px; }
+    .rule { stroke: var(--line); }
+    .tag { text-anchor: middle; fill: var(--ink-muted); font-size: 16px; }
+    .ip { text-anchor: middle; font-size: 20px; font-weight: 600; fill: var(--ink-strong); }
+    .dst { fill: var(--accent); }
+    .arrow { stroke: var(--edge); stroke-width: 1.6; fill: none; }
+  </style>
+  <rect class="bg" width="648" height="334" rx="7"/>
+  <rect class="outside" x="12" y="12" width="624" height="310" rx="7"/>
+  <text class="head" x="36" y="46">VXLAN 패킷</text>
+  <text class="mono right" x="612" y="46">UDP 4789 · VNI 10010</text>
+  <line class="rule" x1="36" y1="62" x2="612" y2="62"/>
+  <rect class="key" x="371" y="76" width="220" height="66" rx="5"/>
+  <text class="tag mono" x="167" y="100">leaf1</text>
+  <text class="ip mono" x="167" y="127">10.254.0.11</text>
+  <path class="arrow" d="M278 110H355 M347 103L355 110L347 117"/>
+  <text class="tag mono dst" x="481" y="100">leaf3</text>
+  <text class="ip mono dst" x="481" y="127">10.254.0.14</text>
+  <rect class="inside" x="34" y="160" width="580" height="140" rx="5"/>
+  <text class="head" x="53" y="193">안쪽 이더넷 목적지</text>
+  <text class="mono right" x="595" y="193">ff:ff:ff:ff:ff:ff</text>
+  <line class="rule" x1="53" y1="210" x2="595" y2="210"/>
+  <text class="tag" x="167" y="244">ARP 발신자 IP (A)</text>
+  <text class="ip mono" x="167" y="272">192.168.10.11</text>
+  <text class="tag" x="481" y="244">ARP 대상 IP (B)</text>
+  <text class="ip mono" x="481" y="272">192.168.10.12</text>
+  <line class="rule" x1="324" y1="228" x2="324" y2="281"/>
+</svg>
