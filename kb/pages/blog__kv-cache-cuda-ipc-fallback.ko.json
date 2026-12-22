@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "current": {
+    "id": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+    "title": "같은 노드에 NVLink가 있는데 KV 캐시는 왜 TCP를 탔을까?",
+    "route": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+    "group": "blog",
+    "keywords": [
+      "pid",
+      "네임스페이스",
+      "디코드",
+      "ucx",
+      "imex",
+      "메모리",
+      "ipc",
+      "dynamo",
+      "컨테이너",
+      "pod"
+    ],
+    "excerpt": "같은 노드의 H100 두 장이 NVLink로 연결돼 있는데도 KV 캐시가 TCP를 탄 이유를 Dynamo 실험과 UCX 소스 코드에서 찾는다."
+  },
+  "nodes": [
+    {
+      "id": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "title": "같은 노드에 NVLink가 있는데 KV 캐시는 왜 TCP를 탔을까?",
+      "route": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "group": "blog",
+      "keywords": [
+        "pid",
+        "네임스페이스",
+        "디코드",
+        "ucx",
+        "imex",
+        "메모리",
+        "ipc",
+        "dynamo",
+        "컨테이너",
+        "pod"
+      ],
+      "excerpt": "같은 노드의 H100 두 장이 NVLink로 연결돼 있는데도 KV 캐시가 TCP를 탄 이유를 Dynamo 실험과 UCX 소스 코드에서 찾는다."
+    },
+    {
+      "id": "/blog/",
+      "title": "Blog",
+      "route": "/blog/",
+      "group": "blog",
+      "keywords": [
+        "gpu",
+        "2026-06-28",
+        "2026-12-22",
+        "2026-07-07",
+        "blog",
+        "방법을",
+        "dgx",
+        "cloud",
+        "메모리",
+        "numa"
+      ],
+      "excerpt": "Technical blog posts on AI data center systems: GPU operations, failure analysis, networking, and performance engineering."
+    },
+    {
+      "id": "/blog/llm-kv-cache-thrashing.ko/",
+      "title": "GPU는 바쁜데 내 응답은 왜 멈췄을까? — 긴 LLM 추론과 KV 캐시 선점",
+      "route": "/blog/llm-kv-cache-thrashing.ko/",
+      "group": "blog",
+      "keywords": [
+        "요청이",
+        "kv를",
+        "재계산",
+        "출력이",
+        "요청을",
+        "요청은",
+        "vllm",
+        "stint",
+        "배치에",
+        "p99"
+      ],
+      "excerpt": "LLM 서버가 토큰을 계속 만들어도 한 사용자의 응답은 몇 분씩 멈출 수 있다. Stint 논문의 장문 추론 실험으로 스케줄러의 KV 캐시 선점이 출력 공백으로 이어지는 과정과, 이를 가려낼 운영 지표를 살펴본다."
+    },
+    {
+      "id": "/gpu/",
+      "title": "GPU Systems",
+      "route": "/gpu/",
+      "group": "gpu",
+      "keywords": [
+        "플랫폼",
+        "참고자료",
+        "cuda",
+        "모델과",
+        "메모리",
+        "gpu",
+        "컴퓨팅",
+        "아키텍처",
+        "익힙니다",
+        "확인합니다"
+      ],
+      "excerpt": "GPU 아키텍처와 CUDA 프로그래밍부터 Kubernetes GPU 플랫폼 운영까지 다루는 문서 모음입니다. 강좌는 실행 원리를 익히는 데, 참고자료는 세부 동작을 확인하는 데, 실습과 블로그 글은 성능 분석과 운영 판단에 활용할 수 있습니다."
+    },
+    {
+      "id": "/inference/",
+      "title": "Inference",
+      "route": "/inference/",
+      "group": "inference",
+      "keywords": [
+        "하드웨어",
+        "메모리",
+        "최적화",
+        "다룹니다",
+        "참고자료",
+        "살펴봅니다",
+        "주차별",
+        "세대별",
+        "아키텍처",
+        "추론의"
+      ],
+      "excerpt": "LLM inference notes covering KV cache, quantization, speculative decoding, FlashAttention, SGLang production serving, and model serving profiles."
+    },
+    {
+      "id": "concept:rdma",
+      "kind": "concept",
+      "title": "RDMA",
+      "label": "RDMA",
+      "group": "network",
+      "description": "Remote direct memory access data path for low-latency GPU and storage communication.",
+      "keywords": [
+        "RDMA",
+        "Remote Direct Memory Access",
+        "InfiniBand verbs"
+      ]
+    },
+    {
+      "id": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "title": "Cloud Data Center Network의 지금과 앞으로",
+      "route": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "group": "blog",
+      "keywords": [
+        "network",
+        "ethernet",
+        "fabric",
+        "ai/ml",
+        "rdma",
+        "routing",
+        "frontend",
+        "adaptive",
+        "traffic",
+        "rack"
+      ],
+      "excerpt": "web-scale 클라우드 네트워크에서 AI/ML용 backend fabric으로 넘어가는 흐름을 compute와 storage 구조의 변화에서 짚는다."
+    },
+    {
+      "id": "/network/gpu-cluster-failure-analysis/",
+      "title": "GPU 클러스터 장애 분석: ECC, Xid, RDMA, NCCL Hang은 어떻게 연결되는가",
+      "route": "/network/gpu-cluster-failure-analysis/",
+      "group": "network",
+      "keywords": [
+        "xid",
+        "ecc",
+        "gpu",
+        "row",
+        "drain",
+        "counter",
+        "reset",
+        "dcgm",
+        "remap",
+        "error"
+      ],
+      "excerpt": "대규모 GPU 클러스터를 운영하다 보면 겉으로는 네트워크 장애처럼 보이지만 실제 원인은 GPU RAS, ECC, PCIe, NVLink 쪽에서 시작되는 경우가 있다."
+    },
+    {
+      "id": "/inference/efficient-llm-inference-systems/week03/",
+      "title": "Week 3 — Transformer Inference and the KV Cache",
+      "route": "/inference/efficient-llm-inference-systems/week03/",
+      "group": "inference",
+      "keywords": [
+        "gqa",
+        "kib",
+        "week",
+        "mib",
+        "mha",
+        "cache",
+        "gib",
+        "batch",
+        "orin",
+        "128"
+      ],
+      "excerpt": "If the Transformer attention flow is not fresh, review the Transformer appendix first. For the full input-to-output generation path, see the LLM inference..."
+    },
+    {
+      "id": "/network/rdma-examples/",
+      "title": "RDMA Read/Write 실전 입문",
+      "route": "/network/rdma-examples/",
+      "group": "network",
+      "keywords": [
+        "rdma",
+        "rocev2",
+        "가능함",
+        "ibv",
+        "필요함",
+        "gid",
+        "wqe",
+        "이더넷",
+        "네트워크",
+        "err"
+      ],
+      "excerpt": "LLM 추론과 학습이 GPU 클러스터의 일이 되면서 RDMA는 더 이상 HPC 영역만의 전유물이 아님."
+    },
+    {
+      "id": "/blog/evpn-eve-ng.ko/",
+      "title": "EVE-NG로 본 EVPN, 호스트 한 대와 리프 한 대",
+      "route": "/blog/evpn-eve-ng.ko/",
+      "group": "blog",
+      "keywords": [
+        "leaf3",
+        "mac",
+        "leaf1",
+        "호스트",
+        "vpcs",
+        "leaf2",
+        "프리픽스",
+        "eve",
+        "vx0",
+        "vtep"
+      ],
+      "excerpt": "EVE-NG에서 가상 PC를 붙일 때와 새 리프가 가입할 때의 경로표와 ARP 캡처를 비교해 EVPN Type 2와 Type 3의 차이를 확인한다."
+    },
+    {
+      "id": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "title": "GPU 인프라 운영과 플랫폼 설계: 하드웨어 장애 분석부터 멀티테넌시까지",
+      "route": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "group": "blog",
+      "keywords": [
+        "gpu",
+        "메모리",
+        "작업을",
+        "호스트",
+        "iommu",
+        "드라이버",
+        "재시작",
+        "workload",
+        "않는다",
+        "서비스"
+      ],
+      "excerpt": "하드웨어 장애 진단부터 노드 등록·검증, 멀티테넌트 운영까지 GPU 플랫폼을 반복 가능하게 운영하는 방법을 정리한다."
+    },
+    {
+      "id": "/courses/deep-learning-for-network-engineers/week03/",
+      "title": "Week 3: Parallelism Strategies in Deep Learning",
+      "route": "/courses/deep-learning-for-network-engineers/week03/",
+      "group": "courses/deep-learning-for-network-engineers",
+      "keywords": [
+        "parallelism",
+        "gpu",
+        "gradient",
+        "pipeline",
+        "expert",
+        "stage",
+        "tensor",
+        "training",
+        "micro-batch",
+        "communication"
+      ],
+      "excerpt": "이번 주 목표는 대규모 deep learning training이 왜 parallelism을 필요로 하는지 , 그리고 각 parallelization strategy가 GPU memory, GPU utilization, backend network design에 어떤 영향을..."
+    },
+    {
+      "id": "/courses/deep-learning-for-network-engineers/week04/",
+      "title": "Week 4: RDMA and GPU Cluster Communication",
+      "route": "/courses/deep-learning-for-network-engineers/week04/",
+      "group": "courses/deep-learning-for-network-engineers",
+      "keywords": [
+        "rank",
+        "nccl",
+        "rdma",
+        "queue",
+        "host",
+        "memory",
+        "transport",
+        "gpu",
+        "path",
+        "bootstrap"
+      ],
+      "excerpt": "이번 주 목표는 Chapter 9와 Chapter 14를 연결해서, RDMA가 GPU memory 사이의 빠른 data movement를 어떻게 만들고, NCCL이 distributed training job 안에서 어떤 communication pattern을 만드는지 이해하는..."
+    }
+  ],
+  "edges": [
+    {
+      "source": "/blog/",
+      "target": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "type": "link+section",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/",
+      "target": "/blog/evpn-eve-ng.ko/",
+      "type": "link+semantic+section",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/",
+      "target": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "type": "link+section",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/",
+      "target": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "type": "link+semantic+section",
+      "weight": 1,
+      "terms": [
+        "메모리"
+      ]
+    },
+    {
+      "source": "/blog/",
+      "target": "/blog/llm-kv-cache-thrashing.ko/",
+      "type": "link+semantic+section",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/",
+      "target": "/gpu/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/",
+      "target": "/inference/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "target": "/gpu/",
+      "type": "link+semantic",
+      "weight": 1,
+      "terms": [
+        "메모리",
+        "gpu"
+      ]
+    },
+    {
+      "source": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "target": "/network/gpu-cluster-failure-analysis/",
+      "type": "link+semantic",
+      "weight": 1,
+      "terms": [
+        "gpu"
+      ]
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/blog/llm-kv-cache-thrashing.ko/",
+      "type": "link+semantic",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/gpu/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/inference/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/llm-kv-cache-thrashing.ko/",
+      "target": "/gpu/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/llm-kv-cache-thrashing.ko/",
+      "target": "/inference/",
+      "type": "link+semantic",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/inference/",
+      "target": "/inference/efficient-llm-inference-systems/week03/",
+      "type": "link+semantic+section",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/network/gpu-cluster-failure-analysis/",
+      "target": "/network/rdma-examples/",
+      "type": "link",
+      "weight": 1,
+      "terms": []
+    },
+    {
+      "source": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/courses/deep-learning-for-network-engineers/week03/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/courses/deep-learning-for-network-engineers/week04/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA",
+        "Remote Direct Memory Access"
+      ]
+    },
+    {
+      "source": "/network/gpu-cluster-failure-analysis/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/network/rdma-examples/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.93,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "concept:rdma",
+      "type": "mentions",
+      "weight": 0.905,
+      "terms": [
+        "RDMA"
+      ]
+    },
+    {
+      "source": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "target": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "type": "semantic+section",
+      "weight": 0.684,
+      "terms": []
+    },
+    {
+      "source": "/courses/deep-learning-for-network-engineers/week04/",
+      "target": "/network/rdma-examples/",
+      "type": "semantic",
+      "weight": 0.658,
+      "terms": [
+        "rdma"
+      ]
+    },
+    {
+      "source": "/blog/",
+      "target": "/network/gpu-cluster-failure-analysis/",
+      "type": "semantic",
+      "weight": 0.626,
+      "terms": [
+        "gpu"
+      ]
+    },
+    {
+      "source": "/courses/deep-learning-for-network-engineers/week04/",
+      "target": "/network/gpu-cluster-failure-analysis/",
+      "type": "semantic",
+      "weight": 0.61,
+      "terms": [
+        "gpu"
+      ]
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/network/gpu-cluster-failure-analysis/",
+      "type": "semantic",
+      "weight": 0.574,
+      "terms": []
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/inference/efficient-llm-inference-systems/week03/",
+      "type": "semantic",
+      "weight": 0.571,
+      "terms": []
+    },
+    {
+      "source": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "target": "/network/rdma-examples/",
+      "type": "semantic",
+      "weight": 0.567,
+      "terms": []
+    },
+    {
+      "source": "/blog/evpn-eve-ng.ko/",
+      "target": "/blog/kv-cache-cuda-ipc-fallback.ko/",
+      "type": "semantic",
+      "weight": 0.566,
+      "terms": []
+    },
+    {
+      "source": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "target": "/blog/evpn-eve-ng.ko/",
+      "type": "section",
+      "weight": 0.18,
+      "terms": []
+    },
+    {
+      "source": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "target": "/blog/gpu-infrastructure-operations-and-platform-design.ko/",
+      "type": "section",
+      "weight": 0.18,
+      "terms": []
+    },
+    {
+      "source": "/blog/cloud-data-center-network-now-and-next.ko/",
+      "target": "/blog/llm-kv-cache-thrashing.ko/",
+      "type": "section",
+      "weight": 0.18,
+      "terms": []
+    }
+  ]
+}

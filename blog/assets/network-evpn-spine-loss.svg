@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="614" height="436" viewBox="0 0 614 436" role="img" aria-labelledby="title desc">
+  <title id="title">스파인 차단과 복구 때 놓친 Echo Reply 수</title>
+  <desc id="desc">Lab 07에서 spine-down이 통과한 다섯 시도를 실행 순서대로 보여 주고, 실행 ID는 끝 네 자리로 줄였다. 스파인 차단 구간에 놓친 응답은 itbe7fb82242 0/92, itc569357c09 0/92, it1020a63d6e 1/91, it7a7a03b952 0/92, it392f52a6d5 1/91이다. 같은 시도의 복구 구간에서는 13/34, 13/34, 12/34, 13/33, 12/33을 놓쳤다. 분모는 그 구간에 보낸 요청 수이고 칸 하나가 놓친 응답 하나다. 차단 때는 다섯 번 중 두 번만 응답이 비었고, 복구 때는 다섯 번 모두 12개나 13개가 비었다.</desc>
+  <style>
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29;
+      --ink-strong: #f3f4f8; --ink: #e6e8ef; --ink-muted: #9fa6b8;
+      --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8;
+        --ink-strong: #0c0d12; --ink: #15171f; --ink-muted: #5a6175;
+        --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text {
+      font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif;
+      font-size: 16px; fill: var(--ink-muted);
+    }
+    .bg { fill: var(--bg); }
+    .panel { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .rule, .track { stroke: var(--line); stroke-width: 1; }
+    .head { font-size: 19px; font-weight: 600; fill: var(--ink); }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .run { font-size: 18px; fill: var(--ink); }
+    .count { font-size: 20px; font-weight: 600; fill: var(--ink-strong); text-anchor: end; }
+    .of { font-size: 16px; font-weight: 400; fill: var(--ink-muted); }
+    .miss rect, .key { fill: var(--danger); }
+    .sum { font-size: 20px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+    .sum-selected { font-size: 20px; font-weight: 600; fill: var(--accent); text-anchor: middle; }
+  </style>
+  <rect class="bg" width="614" height="436"/>
+
+  <text x="16" y="80">실행</text>
+  <rect class="panel" x="84" y="16" width="252" height="310" rx="7"/>
+  <text class="head" x="100" y="50">스파인 차단</text>
+  <text x="100" y="80">놓친 응답 / 보낸 요청</text>
+  <line class="rule" x1="85" y1="96" x2="335" y2="96"/>
+  <rect class="panel" x="346" y="16" width="252" height="310" rx="7"/>
+  <text class="head" x="362" y="50">스파인 복구</text>
+  <text x="362" y="80">놓친 응답 / 보낸 요청</text>
+  <line class="rule" x1="347" y1="96" x2="597" y2="96"/>
+
+  <text class="run mono" x="16" y="132">…2242</text>
+  <line class="track" x1="158" y1="126" x2="326" y2="126"/>
+  <text class="count mono" x="150" y="133">0<tspan class="of">/92</tspan></text>
+  <line class="track" x1="420" y1="126" x2="588" y2="126"/>
+  <text class="count mono" x="412" y="133">13<tspan class="of">/34</tspan></text>
+  <g class="miss"><rect x="422" y="116" width="9" height="20" rx="2"/><rect x="435" y="116" width="9" height="20" rx="2"/><rect x="448" y="116" width="9" height="20" rx="2"/><rect x="461" y="116" width="9" height="20" rx="2"/><rect x="474" y="116" width="9" height="20" rx="2"/><rect x="487" y="116" width="9" height="20" rx="2"/><rect x="500" y="116" width="9" height="20" rx="2"/><rect x="513" y="116" width="9" height="20" rx="2"/><rect x="526" y="116" width="9" height="20" rx="2"/><rect x="539" y="116" width="9" height="20" rx="2"/><rect x="552" y="116" width="9" height="20" rx="2"/><rect x="565" y="116" width="9" height="20" rx="2"/><rect x="578" y="116" width="9" height="20" rx="2"/></g>
+
+  <text class="run mono" x="16" y="176">…7c09</text>
+  <line class="track" x1="158" y1="170" x2="326" y2="170"/>
+  <text class="count mono" x="150" y="177">0<tspan class="of">/92</tspan></text>
+  <line class="track" x1="420" y1="170" x2="588" y2="170"/>
+  <text class="count mono" x="412" y="177">13<tspan class="of">/34</tspan></text>
+  <g class="miss"><rect x="422" y="160" width="9" height="20" rx="2"/><rect x="435" y="160" width="9" height="20" rx="2"/><rect x="448" y="160" width="9" height="20" rx="2"/><rect x="461" y="160" width="9" height="20" rx="2"/><rect x="474" y="160" width="9" height="20" rx="2"/><rect x="487" y="160" width="9" height="20" rx="2"/><rect x="500" y="160" width="9" height="20" rx="2"/><rect x="513" y="160" width="9" height="20" rx="2"/><rect x="526" y="160" width="9" height="20" rx="2"/><rect x="539" y="160" width="9" height="20" rx="2"/><rect x="552" y="160" width="9" height="20" rx="2"/><rect x="565" y="160" width="9" height="20" rx="2"/><rect x="578" y="160" width="9" height="20" rx="2"/></g>
+
+  <text class="run mono" x="16" y="220">…3d6e</text>
+  <line class="track" x1="158" y1="214" x2="326" y2="214"/>
+  <text class="count mono" x="150" y="221">1<tspan class="of">/91</tspan></text>
+  <g class="miss"><rect x="160" y="204" width="9" height="20" rx="2"/></g>
+  <line class="track" x1="420" y1="214" x2="588" y2="214"/>
+  <text class="count mono" x="412" y="221">12<tspan class="of">/34</tspan></text>
+  <g class="miss"><rect x="422" y="204" width="9" height="20" rx="2"/><rect x="435" y="204" width="9" height="20" rx="2"/><rect x="448" y="204" width="9" height="20" rx="2"/><rect x="461" y="204" width="9" height="20" rx="2"/><rect x="474" y="204" width="9" height="20" rx="2"/><rect x="487" y="204" width="9" height="20" rx="2"/><rect x="500" y="204" width="9" height="20" rx="2"/><rect x="513" y="204" width="9" height="20" rx="2"/><rect x="526" y="204" width="9" height="20" rx="2"/><rect x="539" y="204" width="9" height="20" rx="2"/><rect x="552" y="204" width="9" height="20" rx="2"/><rect x="565" y="204" width="9" height="20" rx="2"/></g>
+
+  <text class="run mono" x="16" y="264">…b952</text>
+  <line class="track" x1="158" y1="258" x2="326" y2="258"/>
+  <text class="count mono" x="150" y="265">0<tspan class="of">/92</tspan></text>
+  <line class="track" x1="420" y1="258" x2="588" y2="258"/>
+  <text class="count mono" x="412" y="265">13<tspan class="of">/33</tspan></text>
+  <g class="miss"><rect x="422" y="248" width="9" height="20" rx="2"/><rect x="435" y="248" width="9" height="20" rx="2"/><rect x="448" y="248" width="9" height="20" rx="2"/><rect x="461" y="248" width="9" height="20" rx="2"/><rect x="474" y="248" width="9" height="20" rx="2"/><rect x="487" y="248" width="9" height="20" rx="2"/><rect x="500" y="248" width="9" height="20" rx="2"/><rect x="513" y="248" width="9" height="20" rx="2"/><rect x="526" y="248" width="9" height="20" rx="2"/><rect x="539" y="248" width="9" height="20" rx="2"/><rect x="552" y="248" width="9" height="20" rx="2"/><rect x="565" y="248" width="9" height="20" rx="2"/><rect x="578" y="248" width="9" height="20" rx="2"/></g>
+
+  <text class="run mono" x="16" y="308">…a6d5</text>
+  <line class="track" x1="158" y1="302" x2="326" y2="302"/>
+  <text class="count mono" x="150" y="309">1<tspan class="of">/91</tspan></text>
+  <g class="miss"><rect x="160" y="292" width="9" height="20" rx="2"/></g>
+  <line class="track" x1="420" y1="302" x2="588" y2="302"/>
+  <text class="count mono" x="412" y="309">12<tspan class="of">/33</tspan></text>
+  <g class="miss"><rect x="422" y="292" width="9" height="20" rx="2"/><rect x="435" y="292" width="9" height="20" rx="2"/><rect x="448" y="292" width="9" height="20" rx="2"/><rect x="461" y="292" width="9" height="20" rx="2"/><rect x="474" y="292" width="9" height="20" rx="2"/><rect x="487" y="292" width="9" height="20" rx="2"/><rect x="500" y="292" width="9" height="20" rx="2"/><rect x="513" y="292" width="9" height="20" rx="2"/><rect x="526" y="292" width="9" height="20" rx="2"/><rect x="539" y="292" width="9" height="20" rx="2"/><rect x="552" y="292" width="9" height="20" rx="2"/><rect x="565" y="292" width="9" height="20" rx="2"/></g>
+
+  <rect class="node" x="84" y="338" width="252" height="52" rx="5"/>
+  <text class="sum" x="210" y="371">5회 중 2회 누락</text>
+  <rect class="selected" x="346" y="338" width="252" height="52" rx="5"/>
+  <text class="sum-selected" x="472" y="371">5회 중 5회 누락</text>
+  <rect class="key" x="84" y="404" width="9" height="20" rx="2"/>
+  <text x="103" y="420">놓친 응답 1개</text>
+</svg>
